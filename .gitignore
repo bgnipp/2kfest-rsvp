@@ -4,3 +4,7 @@ node_modules/
 .vscode/
 .idea/
 Thumbs.db
+
+# Phone lists stay local (copy on the RSVP sheet). Never publish.
+tools/imessage-blast/*.tsv
+tools/imessage-blast-fall26/*.tsv

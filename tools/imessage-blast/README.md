@@ -18,6 +18,8 @@ accounts or credentials are stored in this repo.
 
 - `invitees-pending.tsv` — name + phone (E.164) of people who haven't RSVP'd.
   Blank phone = no number on file (script lists these so you can text manually).
+  Local only (gitignored). The list is kept on the RSVP sheet, tab
+  "Invitees pending (Summer 26 blast)".
 - `send.applescript` — sends a single message through Messages.app.
 - `send-blast.js` — the driver. Personalizes, rate-limits, logs, and resumes.
 - `sent-log.tsv` — created on first send; who's already been texted (so re-runs

@@ -1,0 +1,5 @@
+# Phone lists, logs and run output stay on this Mac. Never commit them: the repo is public.
+*.tsv
+*.out
+dry-run-output.txt
+send-blast.before-paste.js

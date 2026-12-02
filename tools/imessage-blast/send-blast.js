@@ -34,9 +34,9 @@ const { execFileSync } = require("child_process");
 // iMessage only renders a rich link preview when the URL is its own message and
 // includes the https:// scheme — embedding it mid-sentence shows plain text.
 const MESSAGE =
-  "Hey {first}! Summer 2K Fest is July 17–20 🎶🪩 You're invited! " +
-  "Please RSVP here to secure your spot and help us plan " +
-  "(limited space, invite-only — please DM me before inviting anyone else):";
+  "Hey {first}! Winter 2K Fest is Jan 15–18 (MLK weekend) 🎶🔥 You're invited! " +
+  "Please RSVP by Dec 17 to hold your spot and help us plan " +
+  "(limited space, invite-only, so please DM me before inviting anyone else):";
 
 // Sent on its own, right after MESSAGE, so iMessage builds the poster preview.
 const LINK = "https://2kfest.com/rsvp";
@@ -77,9 +77,10 @@ function loadInvitees() {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (!line.trim()) continue;
-    const [name, phone] = line.split("\t");
+    // Optional third column: the first name to greet them with (e.g. "Yogurt", "JB").
+    const [name, phone, first] = line.split("\t");
     if (i === 0 && /^name$/i.test((name || "").trim())) continue; // header
-    rows.push({ name: (name || "").trim(), phone: (phone || "").trim() });
+    rows.push({ name: (name || "").trim(), phone: (phone || "").trim(), first: (first || "").trim() });
   }
   return rows;
 }
@@ -102,8 +103,8 @@ function logSent(name, phone) {
   fs.appendFileSync(LOG_FILE, `${stamp}\t${phone}\t${name}\n`, "utf8");
 }
 
-function personalize(template, name) {
-  const first = (name || "").split(/\s+/)[0] || "there";
+function personalize(template, name, firstName) {
+  const first = firstName || (name || "").split(/\s+/)[0] || "there";
   return template.replace(/\{first\}/g, first).replace(/\{name\}/g, name);
 }
 
@@ -153,7 +154,7 @@ const rand = (min, max) => Math.floor(min + Math.random() * (max - min));
       console.log(`↷ skip (already texted): ${r.name} ${r.phone}`);
       continue;
     }
-    const msg = personalize(MESSAGE, r.name);
+    const msg = personalize(MESSAGE, r.name, r.first);
     count++;
 
     if (!SEND) {

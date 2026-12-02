@@ -35,11 +35,12 @@ const { execFileSync } = require("child_process");
 // includes the https:// scheme — embedding it mid-sentence shows plain text.
 const MESSAGE =
   "Hey {first}! Winter 2K Fest is Jan 15–18 (MLK weekend) 🎶🔥 You're invited! " +
-  "Please RSVP by Dec 17 to hold your spot and help us plan " +
+  "Please RSVP by Dec 10 to hold your spot and help us plan " +
   "(limited space, invite-only, so please DM me before inviting anyone else):";
 
 // Sent on its own, right after MESSAGE, so iMessage builds the poster preview.
-const LINK = "https://2kfest.com/rsvp";
+// Trailing slash matters: /rsvp answers with a redirect, and iMessage then shows no preview.
+const LINK = "https://2kfest.com/rsvp/";
 
 // Small pause between the text and the link so they arrive as two bubbles.
 const LINK_DELAY_MS = 2000;
